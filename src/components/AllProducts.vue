@@ -12,6 +12,11 @@
     <p>{{ item.description }}</p>
     <p>{{ item.price }}</p>
     <img :src="item.photo" :alt="item.description">
+
+    <button>Ajouter au panier</button>
+
+    <button>Ajouter aux favoris</button>
+
   </div>
 
 </template>

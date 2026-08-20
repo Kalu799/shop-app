@@ -21,6 +21,7 @@
     if(cartProducts.value.some(product => product.id === props.item.id)) {
       const productIndex = cartProducts.value.findIndex(product => product.id === props.item.id)
       //console.log(productIndex)
+      if(confirm('Êtes-vous sûr de vouloir supprimer cet article de votre panier ?'))
       emits('supprimerDuPanier', productIndex)
     }
 

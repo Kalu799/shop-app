@@ -12,6 +12,10 @@
 
   //console.log(products)
 
+  const addToCart = (payload) => {cartStore.addToCart(payload)}
+
+  const delFromCart = (payload) => {cartStore.delFromCart(payload)}
+
 </script>
 
 
@@ -21,7 +25,7 @@
 
   <div class="products-wrapper">
     <div class="products-item" v-for="(item, index) in products">
-      <Product :item="item" :index="index"></Product>
+      <Product :item="item" :index="index" @ajouterAuPanier="addToCart" @supprimerDuPanier="delFromCart"></Product>
     </div>
   </div>
 

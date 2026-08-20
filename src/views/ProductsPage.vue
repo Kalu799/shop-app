@@ -6,8 +6,11 @@
   import { useProductsStore } from '@/stores/products'
   import { onMounted, computed, ref } from 'vue';
   import { storeToRefs } from 'pinia';
+  import { useCartStore } from '@/stores/shoppingcart';
 
   const productsStore = useProductsStore()
+
+  const cartStore = useCartStore()
 
   const { allProducts: products } = storeToRefs(productsStore)
 
@@ -31,6 +34,10 @@
     })
   })
 
+  const addToCart = (payload) => {cartStore.addToCart(payload)}
+
+  const delFromCart = (payload) => {cartStore.delFromCart(payload)}
+
   onMounted(async () => {
     await productsStore.getApiProducts()
     //todos.value = todosStore.allTodos
@@ -52,7 +59,7 @@
 
   <div class="products-wrapper">
     <div class="products-item" v-for="(item, index) in productsFiltred">
-      <Product :item="item" :index="index"></Product>
+      <Product :item="item" :index="index" @ajouterAuPanier="addToCart" @supprimerDuPanier="delFromCart"></Product>
     </div>
   </div>
 

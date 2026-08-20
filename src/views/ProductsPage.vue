@@ -64,6 +64,8 @@
   .products-wrapper {
     display: flex;
     gap: 1rem;
+    flex-wrap: wrap;
+    flex-basis: 10rem;
   }
   
   .products-item {

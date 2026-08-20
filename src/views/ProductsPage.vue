@@ -4,12 +4,32 @@
 
   import Product from '@/components/AllProducts.vue'
   import { useProductsStore } from '@/stores/products'
-  import { onMounted } from 'vue';
+  import { onMounted, computed, ref } from 'vue';
   import { storeToRefs } from 'pinia';
 
   const productsStore = useProductsStore()
 
   const { allProducts: products } = storeToRefs(productsStore)
+
+  // var vide liée a input search
+  const filtre = ref('')
+  // var de la team qui réagis aux modifs
+  const productsFiltred = computed(() => {
+    // const de la recherche mise en minuscule
+    const recherche = filtre.value.toLowerCase()
+    // si la recherche n'est pas assée longue, on renvois l'array de team complet
+    if (recherche.length <= 0) {
+      return products.value
+    }
+    // sinon on filtre -> .filter() sur array
+    return products.value.filter((item) => {
+      return (
+        // on check sur chaque item de l'array 'team' si le pseudo ou la fonction en minuscule incluent la recherche -> .includes() sur string
+        item.title.toLowerCase().includes(recherche) ||
+        item.description.toLowerCase().includes(recherche)
+      )
+    })
+  })
 
   onMounted(async () => {
     await productsStore.getApiProducts()
@@ -24,8 +44,14 @@
 
   <h2>Produits</h2>
 
+  <div class="search-wrapper">
+    <input type="search" v-model="filtre" placeholder="Rechercher">
+  </div>
+
+  <br>
+
   <div class="products-wrapper">
-    <div class="products-item" v-for="(item, index) in products">
+    <div class="products-item" v-for="(item, index) in productsFiltred">
       <Product :item="item" :index="index"></Product>
     </div>
   </div>

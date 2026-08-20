@@ -2,6 +2,13 @@
 
   //console.log('test')
 
+  import { useCartStore } from '@/stores/shoppingcart';
+  import { storeToRefs } from 'pinia';
+
+  const cartStore = useCartStore()
+
+  const { allCartProducts: products } = storeToRefs(cartStore)
+
 </script>
 
 

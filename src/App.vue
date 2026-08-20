@@ -2,6 +2,13 @@
 
   import {RouterLink,RouterView} from 'vue-router'
 
+  import { useCartStore } from '@/stores/shoppingcart';
+  import { storeToRefs } from 'pinia';
+  const cartStore = useCartStore()
+  const { allCartProducts: products } = storeToRefs(cartStore)
+
+  //console.log(products.value.length)
+
 </script>
 
 <template>
@@ -15,7 +22,7 @@
       |
       <RouterLink to="/profile">Profile</RouterLink>
       |
-      <RouterLink to="/panier">Panier</RouterLink>
+      <RouterLink to="/panier">Panier ({{ products.length }})</RouterLink>
     </nav>
   </header>
 
